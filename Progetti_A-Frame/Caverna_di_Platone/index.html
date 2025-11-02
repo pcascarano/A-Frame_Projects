@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>3D Model in A-Frame</title>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/donmccurdy/aframe-extras@v7.2.0/dist/aframe-extras.min.js"></script>
+  </head>
+  <body>
+    <a-scene shadow="type: pcfsoft">
+      <!-- Luce direzionale principale per illuminare la scena -->
+      <a-light position="2 4 -3" type="directional" cast-shadow="true"></a-light>
+
+      <!-- Aggiunta del primo modello 3D ingrandito -->
+      <a-entity 
+        gltf-model="https://cdn.glitch.me/f30a93b8-07cb-4447-90a9-02bdc61b84e5/cave_lp_9k_free_download.glb?v=1738854165841" 
+        scale="5 5 5" 
+        position="0 0 0">
+        
+        <!-- Aggiunta del secondo modello 3D ridotto e spostato all'interno del primo -->
+        <a-entity 
+          gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/fal%C3%B2_0206145304_texture.glb?v=1738853595135" 
+          scale="0.3 0.3 0.3" 
+          position="-1 -1.5 0.8">
+        </a-entity>
+        
+        <!-- Aggiunta di luci puntiformi sopra il secondo modello 3D -->
+        <a-light type="point" intensity="1.5" position="-1 -1.4 0.8" color="#ede500"></a-light>
+        <a-light type="point" intensity="1.5" position="-1 -1.4 0.8" color="#ed0000"></a-light>
+        <a-light type="point" intensity="1.5" position="-1 -1.4 0.8" color="#ed4f00"></a-light>
+
+      </a-entity>
+
+      <!-- Nuovo oggetto 3D muretto di roccia -->
+      <a-entity 
+        gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/muretto_di_roccia_ant_0206153541_texture.glb?v=1738856893894" 
+        scale="6.5 6.5 6.5" 
+        position="-5 -12 -5.5">
+      </a-entity>
+      
+      <a-entity 
+        gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/muretto_di_roccia_ant_0206153541_texture.glb?v=1738856893894" 
+        scale="6.5 6.5 6.5" 
+        position="-5 -9.5 -5.5">
+      </a-entity>
+
+      <!-- Aggiunta del modello 3D dei tre uomini seduti nella posizione del primo muretto -->
+      <a-entity 
+        gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/Tre_uomini_seduti_i_0206152452_texture.glb?v=1738857873821" 
+        scale="4 4 4"
+        rotation="0 180 0"
+        position="-5 -11.6 -8.5">
+      </a-entity>
+
+      <!-- Aggiunta del modello 3D dell'elmo alla posizione del secondo muretto -->
+      <a-entity 
+        gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/helmet.glb?v=1738858392277" 
+        scale="0.3 0.3 0.3" 
+        position="-3 -8.1 -6.5"
+        cast-shadow="true">
+      </a-entity>
+
+      <!-- Aggiunta di una seconda anfora nera nella stessa posizione della precedente -->
+      <a-entity 
+        gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/1970.16_neck_amphora_retopologized%20(1).glb?v=1738858392085" 
+        scale="3 3 3" 
+        position="-5 -6 -13"
+        material="color: black; metalness: 1; roughness: 0">
+      </a-entity>
+
+      <!-- Aggiunta di una prima anfora opaca (non permette il passaggio della luce) e che proietta un'ombra -->
+      <a-entity 
+        gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/1970.16_neck_amphora_retopologized%20(1).glb?v=1738858392085" 
+        scale="3 3 3" 
+        position="-5 -8.1 -6.5"
+        material="opacity: 1; side: 'back'; color: #000000"
+        cast-shadow="true">
+      </a-entity>
+
+      <!-- Aggiunta della spada di Baphomet -->
+      <a-entity 
+        gltf-model="https://cdn.glitch.global/f30a93b8-07cb-4447-90a9-02bdc61b84e5/baphomet-sword.glb?v=1738858390808" 
+        scale="0.2 0.2 0.2" 
+        position="-7 -8.1 -6"
+        cast-shadow="true">
+      </a-entity>
+
+      <!-- Aggiungi una superficie su cui l'ombra può essere proiettata -->
+      <a-plane position="0 -15 0" rotation="-90 0 0" width="50" height="50" color="#999" shadow="receive: true"></a-plane>
+
+      <!-- Controlli di movimento e camera -->
+      <a-entity movement-controls="fly: true" position="0 0 0">
+        <a-entity camera position="0 0 0" look-controls> 
+        </a-entity>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
